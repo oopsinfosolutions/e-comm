@@ -13,6 +13,7 @@ import AllProduct from "../components/forAdmin/allProduct";
 import Updateproduct from "../components/forAdmin/Updateproduct";
  
 import OrderPage from "../components/dashboard/OrderPage";
+import Users from "../components/forAdmin/Users";
 
 
 
@@ -25,7 +26,8 @@ const router = createBrowserRouter([
            { path:"categories/:categoryName", element:<CategoryPage/>},
            { path:"/search", element:<Search/>  },
            { path:"/shop", element:<ShopPage/>  },
-           { path:"/shop/:id",  element:<SingleProduct/> }
+           { path:"/shop/:id",  element:<SingleProduct/> },
+           
 
 
     ]
@@ -40,6 +42,7 @@ const router = createBrowserRouter([
      {path:"/All-product", element:<AllProduct/>},
      {path:"/update-product/:id", element:<Updateproduct/>},
      { path:"/OrderPage", element:<OrderPage /> },
+     {path:"/All-Users", element:<Users/>}
      
 ]);
 

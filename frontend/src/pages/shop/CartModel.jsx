@@ -1,8 +1,24 @@
 
 import React from 'react'
 import OrderSummary from './productDetails/OrderSummary'
+import { decrementQuantity, incrementQuantity, removeFromCart } from '../../redux/features/cart/cartSlice';
+import { useDispatch } from 'react-redux';
 
+ 
 const CartModel = ({ products, isOpen, onClose }) => {
+  const dispatch=useDispatch();
+
+    const handleIncrement = (product) => {
+    dispatch(incrementQuantity(product));
+  };
+
+  const handleDecrement = (product) => {
+    dispatch(decrementQuantity(product));
+  };
+
+  const handleRemove = (product) => {
+    dispatch(removeFromCart(product));
+  };
   return (
     <div  className={`fixed z-[1000] inset-0 bg-black opacity-50 transition-opacity ${
          isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none' }`}
@@ -41,13 +57,20 @@ const CartModel = ({ products, isOpen, onClose }) => {
                <p className='text-gray-600 text-sm'>${Number(item.price).toFixed(2)}</p>
            </div>
            <div className='flex flex-row md:justify-start justify-end items-center mt-2'>
-            <button className='size-6 flex item-center justify-center px-1.5 rounded-full
+            <button 
+                onClick={() => handleDecrement(item)}
+            className='size-6 flex item-center justify-center px-1.5 rounded-full
                           bg-gray-200 text-gray-700 hover:bg-red-400 hover:text-white ml-8'>-</button>
             <span className='px-2 text-center mx-1'>{item.quantity}</span>
-            <button className='size-6 flex item-center justify-center px-1.5 rounded-full
+
+            <button
+                onClick={() => handleIncrement(item)}
+            className='size-6 flex item-center justify-center px-1.5 rounded-full
                            bg-gray-200 text-gray-700 hover:bg-red-400 hover:text-white ml-8'>+</button>
              <div className=' ml-5'>
-                <button className='text-red-500 hover:text-red-500'>Remove</button>
+                <button
+               onClick={() => handleRemove(item)}
+                className='text-red-500 hover:text-red-500'>Remove</button>
              </div>
            </div>
       </div>
@@ -72,3 +95,4 @@ const CartModel = ({ products, isOpen, onClose }) => {
 }
 
 export default CartModel
+

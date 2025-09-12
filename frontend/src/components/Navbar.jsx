@@ -31,6 +31,7 @@ const Navbar = () => {
         {label: "Admin-Dashboard"},
         {label: "Add product", path: "/Add-new-product"},
         {label: "All-product", path: "/All-product"},
+        {label:"All-users", path:"/All-Users"}
     ]
 
     // user dropdown menu

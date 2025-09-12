@@ -1,7 +1,7 @@
 import React from 'react'
 import Banner from './Banner'
 import Categories from './Categories'
-import HeroSection from './HeroSection'
+// import HeroSection from './HeroSection'
 import TrendingProducts from '../shop/TrendingProducts'
 import DealsSection from './DealsSection'
 import PromoBanner from './PromoBanner'
@@ -12,7 +12,7 @@ const Home = () => {
     <>
     <Banner/>
     <Categories/>
-    <HeroSection/>
+    {/* <HeroSection/> */}
     <TrendingProducts/>
     <DealsSection/>
     <PromoBanner/>
