@@ -9,7 +9,7 @@ import SingleProduct from "../pages/shop/productDetails/SingleProduct";
 import Login from "../components/Login";
 import Register from "../components/Register";
 import AddProducts from "../components/forAdmin/AddProducts";
-import AllProduct from "../components/forAdmin/allProduct";
+import AllProduct from "../components/forAdmin/AllProduct";
 import Updateproduct from "../components/forAdmin/Updateproduct";
  
 import OrderPage from "../components/dashboard/OrderPage";
