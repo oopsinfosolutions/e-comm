@@ -17,9 +17,15 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 
+// const allowedOrigins = [
+//     'http://localhost:5173',
+//     'https://your-frontend.onrender.com' // 🔁 Replace with your actual deployed frontend URL
+
+// ];
+
 const allowedOrigins = [
-    'http://localhost:5173',
-    'https://your-frontend.onrender.com' // 🔁 Replace with your actual deployed frontend URL
+    'http://localhost:5173', // local dev
+    'https://e-comm-frontend-gek9.onrender.com' // ✅ actual deployed frontend URL
 ];
 
 app.use(cors({
